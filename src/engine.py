@@ -272,12 +272,12 @@ class TradingEngine:
             intraday_map=intraday_map,
             ai_summary_tr=ai_summary,
         )
-        filename = f"martin_luk_daily_{ist_date}.pdf"
+        filename = f"martin_luk_daily_{date_str}.pdf"
         report_path = self.storage.save_report_bytes(filename, pdf_bytes)
         self.storage.save_state(state)
 
         html_summary = (
-            f"<h2>📊 Martin Luk Gece 00:00 Raporu ({ist_date})</h2>"
+            f"<h2>📊 Martin Luk Günlük Seans Raporu ({date_str})</h2>"
             f"<p><b>Özsermaye:</b> ${snapshot.equity:.2f} (Toplam: {snapshot.cumulative_return_pct:+.2f}%)<br/>"
             f"<b>Günlük K/Z:</b> ${snapshot.daily_pnl:+.2f} ({snapshot.daily_return_pct:+.2f}%)<br/>"
             f"<b>Win Rate:</b> %{snapshot.win_rate:.1f} | <b>Ort. R:</b> {snapshot.avg_r:+.2f}R | <b>Rejim:</b> {snapshot.regime.value}<br/>"
@@ -286,7 +286,7 @@ class TradingEngine:
             f"<p><small>Grafikli Türkçe eğitici PDF raporu bu e-postaya eklenmiştir ({filename}).</small></p>"
         )
         self.notifier.send_email(
-            subject=f"📊 Martin Luk Günlük Rapor ({ist_date}) — ${snapshot.equity:.2f} ({snapshot.daily_return_pct:+.2f}%)",
+            subject=f"📊 Martin Luk Günlük Rapor ({date_str}) — ${snapshot.equity:.2f} ({snapshot.daily_return_pct:+.2f}%)",
             html_body=html_summary,
             pdf_bytes=pdf_bytes,
             pdf_filename=filename,

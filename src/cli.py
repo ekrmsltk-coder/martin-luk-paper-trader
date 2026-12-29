@@ -20,8 +20,12 @@ def _now_ny() -> datetime:
         return datetime.now(timezone.utc)
 
 
-def _is_in_ny_window(start_hm: tuple[int, int], end_hm: tuple[int, int]) -> tuple[bool, str]:
-    now = _now_ny()
+def _is_in_ny_window(
+    start_hm: tuple[int, int],
+    end_hm: tuple[int, int],
+    now_override: datetime | None = None,
+) -> tuple[bool, str]:
+    now = now_override if now_override is not None else _now_ny()
     if now.weekday() >= 5:
         return False, now.strftime("%Y-%m-%d %H:%M NY (Hafta sonu)")
     cur_min = now.hour * 60 + now.minute
@@ -70,6 +74,13 @@ def main() -> None:
     elif cmd == "report":
         res = engine.run_midnight_report()
         build_static_site(settings, "./docs")
+    elif cmd == "auto-report":
+        in_win, ts = _is_in_ny_window((16, 5), (16, 45))
+        if not in_win:
+            res = {"status": "skipped", "reason": f"Kapanış sonrası rapor penceresi dışında ({ts})."}
+        else:
+            res = engine.run_midnight_report()
+            build_static_site(settings, "./docs")
     elif cmd == "monthly":
         res = engine.run_monthly_report()
         build_static_site(settings, "./docs")
@@ -83,7 +94,7 @@ def main() -> None:
     else:
         print(
             "Kullanım: python -m src.cli "
-            "[demo|premarket|auto-premarket|tick|auto-tick|eod|auto-eod|report|monthly|premarket_and_report|build-site]"
+            "[demo|premarket|auto-premarket|tick|auto-tick|eod|auto-eod|report|auto-report|monthly|premarket_and_report|build-site]"
         )
         sys.exit(1)
 

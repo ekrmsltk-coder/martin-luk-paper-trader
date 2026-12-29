@@ -30,6 +30,7 @@ from src.models import (
     WatchlistItem,
     WatchlistTier,
 )
+from src.cli import _is_in_ny_window
 from src.notifier import EmailNotifier
 from src.pdf_report import generate_daily_pdf
 from src.site_builder import build_static_site
@@ -364,3 +365,18 @@ def test_static_site_builder(tmp_path: Path) -> None:
     assert "Martin Luk Sanal Trade Paneli" in html_text
     assert "martin_luk_daily_2026-12-29.pdf" in html_text
     assert "Tarayıcıda Aç" in html_text
+
+
+def test_ny_dst_post_close_window() -> None:
+    # Salı 16:15 NY -> kabul edilmeli
+    ok, _ = _is_in_ny_window((16, 5), (16, 45), now_override=datetime(2026, 12, 29, 16, 15))
+    assert ok is True
+    # Salı 15:15 NY (diğer DST cron saati) -> atlanmalı
+    ok_early, _ = _is_in_ny_window((16, 5), (16, 45), now_override=datetime(2026, 12, 29, 15, 15))
+    assert ok_early is False
+    # Salı 17:15 NY (diğer DST cron saati) -> atlanmalı
+    ok_late, _ = _is_in_ny_window((16, 5), (16, 45), now_override=datetime(2026, 12, 29, 17, 15))
+    assert ok_late is False
+    # Cumartesi 16:15 NY -> hafta sonu, atlanmalı
+    ok_sat, _ = _is_in_ny_window((16, 5), (16, 45), now_override=datetime(2026, 12, 26, 16, 15))
+    assert ok_sat is False

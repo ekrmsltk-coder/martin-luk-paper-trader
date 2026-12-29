@@ -6,16 +6,20 @@ Tüm günlük ve aylık grafikli Türkçe eğitici PDF raporları **GitHub Pages
 
 ---
 
-## Otomatik Çalışma Takvimi (GitHub Actions)
-* **Premarket (09:00 NY, Pzt-Cum):** QQQ/IWM rejimi ve 3 kademeli watchlist taraması (`Leading / Parabolic / Lagging`)
-* **Gün İçi (09:30–15:50 NY, her 15 dk, Pzt-Cum):** Açık pozisyon stop/+3.5R yönetimi + yeni sinyal taraması
-* **Gün Sonu (15:55 NY civarı, Pzt-Cum):** 9 EMA kapanış bazlı trailing stop çıkışı + short ödünç maliyeti
-* **Her Gece TSİ 00:00 (21:00 UTC):** Grafikli Türkçe eğitici PDF üretimi ve canlı web panelinin güncellenmesi
+## Otomatik Çalışma Takvimi (ABD Yaz/Kış Saati Uyumlu, Pzt–Cum)
+| Görev | New York (ET) | Yaz Saati (EDT → TSİ) | Kış Saati (EST → TSİ) |
+| :--- | :--- | :--- | :--- |
+| Premarket Rejim & Watchlist | `09:00` | `16:00` | `17:00` |
+| Gün İçi 15 dk Tarama & Yönetim | `09:30–15:50` | `16:30–22:50` | `17:30–23:50` |
+| Gün Sonu 9 EMA Trailing Çıkış | `15:50` | `22:50` | `23:50` |
+| **Günlük Eğitici PDF Raporu** | **`16:15` (Kapanış +15 dk)** | **`23:15`** | **`00:15`** |
+
+Her PDF, ABD işlem seans tarihine göre (`martin_luk_daily_YYYY-MM-DD.pdf`) adlandırılır ve hafta sonları gereksiz rapor üretilmez.
 
 ---
 
 ## Opsiyonel: Ücretsiz Gemini AI Koçluk Notları (\$0)
-Varsayılan olarak sistem yerleşik deterministik Türkçe koçluk şablonlarıyla eksiksiz çalışır. İsterseniz her işlem için **Google Gemini AI** tarafından özel yazılmış yorumlar almak için:
+Varsayılan olarak sistem yerleşik Türkçe koçluk motoruyla eksiksiz çalışır. İsterseniz her işlem için **Google Gemini AI** yorumu eklemek için:
 1. [aistudio.google.com/apikey](https://aistudio.google.com/apikey) adresinden ücretsiz API anahtarı alın.
 2. GitHub reposunda **Settings → Secrets and variables → Actions → New repository secret** yolunu izleyin.
 3. Name: `GEMINI_API_KEY`, Secret: anahtarınızı yapıştırıp kaydedin.

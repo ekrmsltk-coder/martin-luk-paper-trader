@@ -247,7 +247,7 @@ def _render_static_html(state: PortfolioState, reports: List[Dict[str, Any]], bu
         </thead>
         <tbody>{reports_html}</tbody>
       </table>
-      <div class="schedule">Otomatik takvim: Pzt–Cum her 15 dk piyasa taraması &bull; Gün sonu 9 EMA trailing stop &bull; Her gece TSİ 00:00 yeni grafikli Türkçe PDF raporu.</div>
+      <div class="schedule">Otomatik takvim (ABD Yaz/Kış saati uyumlu, Pzt–Cum): Premarket 09:00 NY (16:00/17:00 TSİ) &bull; Gün içi her 15 dk (16:30–22:50 / 17:30–23:50 TSİ) &bull; 9 EMA çıkış 15:50 NY &bull; Günlük Türkçe PDF raporu 16:15 NY (Yaz 23:15 TSİ / Kış 00:15 TSİ, kapanıştan 15 dk sonra).</div>
     </section>
 
     <section>

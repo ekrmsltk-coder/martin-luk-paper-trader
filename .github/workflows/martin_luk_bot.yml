@@ -24,8 +24,9 @@ on:
     # Gun sonu 9 EMA trailing stop (auto-eod exact 15:35-16:15 NY filtreler)
     - cron: "50 19 * * 1-5"
     - cron: "50 20 * * 1-5"
-    # Her gece TSI 00:00 (21:00 UTC) grafikli Turkce egitici PDF raporu
-    - cron: "0 21 * * *"
+    # Piyasa tamamen kapandiktan 15 dk sonra PDF raporu (16:15 NY — Yaz EDT: 23:15 TSI, Kis EST: 00:15 TSI, sadece Pzt-Cum)
+    - cron: "15 20 * * 1-5"
+    - cron: "15 21 * * 1-5"
 
 permissions:
   contents: write
@@ -78,8 +79,8 @@ jobs:
               "50 19 * * 1-5"|"50 20 * * 1-5")
                 CMD="auto-eod"
                 ;;
-              "0 21 * * *")
-                CMD="report"
+              "15 20 * * 1-5"|"15 21 * * 1-5")
+                CMD="auto-report"
                 ;;
               *)
                 CMD="build-site"
