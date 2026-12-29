@@ -1,0 +1,158 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Martin Luk Sanal Trade Paneli</title>
+  <style>
+    :root {
+      --bg: #0b1120;
+      --card: #111827;
+      --border: #1f2937;
+      --text: #e5e7eb;
+      --muted: #9ca3af;
+      --accent: #3b82f6;
+      --green: #10b981;
+      --red: #ef4444;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.5;
+    }
+    .wrap { max-width: 1120px; margin: 0 auto; padding: 24px 16px 48px; }
+    header {
+      display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center;
+      gap: 12px; margin-bottom: 20px; padding-bottom: 16px; border-bottom: 1px solid var(--border);
+    }
+    h1 { margin: 0; font-size: 1.45rem; }
+    .sub { color: var(--muted); font-size: 0.9rem; margin-top: 2px; }
+    .regime-pill {
+      background: rgba(59, 130, 246, 0.16); color: #93c5fd;
+      border: 1px solid rgba(59, 130, 246, 0.35);
+      padding: 6px 12px; border-radius: 999px; font-weight: 600; font-size: 0.85rem;
+    }
+    .kpis {
+      display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+      gap: 12px; margin-bottom: 18px;
+    }
+    .kpi {
+      background: var(--card); border: 1px solid var(--border); border-radius: 12px; padding: 14px;
+    }
+    .kpi .label { color: var(--muted); font-size: 0.78rem; text-transform: uppercase; letter-spacing: 0.04em; }
+    .kpi .value { font-size: 1.25rem; font-weight: 700; margin-top: 4px; }
+    .banner {
+      background: rgba(59, 130, 246, 0.08); border: 1px solid rgba(59, 130, 246, 0.28);
+      border-radius: 10px; padding: 12px 14px; margin-bottom: 18px; font-size: 0.92rem;
+    }
+    .coach {
+      background: rgba(16, 185, 129, 0.07); border-left: 3px solid var(--green);
+      border-radius: 8px; padding: 12px 14px; margin-bottom: 18px; font-size: 0.9rem;
+    }
+    section {
+      background: var(--card); border: 1px solid var(--border); border-radius: 12px;
+      padding: 16px; margin-bottom: 18px; overflow-x: auto;
+    }
+    h2 { margin: 0 0 12px; font-size: 1.05rem; }
+    .chart-img {
+      width: 100%; height: auto; border-radius: 8px; background: #fff; display: block;
+    }
+    table { width: 100%; border-collapse: collapse; font-size: 0.88rem; }
+    th, td { text-align: left; padding: 9px 10px; border-bottom: 1px solid var(--border); white-space: nowrap; }
+    th { color: var(--muted); font-weight: 600; font-size: 0.78rem; text-transform: uppercase; }
+    tr:last-child td { border-bottom: none; }
+    .empty { text-align: center; color: var(--muted); padding: 18px; }
+    .pos { color: var(--green); }
+    .neg { color: var(--red); }
+    .neu { color: var(--text); }
+    .badge {
+      display: inline-block; padding: 2px 8px; border-radius: 6px;
+      background: #1f2937; color: #d1d5db; font-size: 0.76rem;
+    }
+    .btn {
+      display: inline-block; padding: 5px 11px; border-radius: 7px;
+      text-decoration: none; font-size: 0.8rem; font-weight: 600;
+    }
+    .btn-primary { background: var(--accent); color: #fff; }
+    .btn-ghost { border: 1px solid var(--border); color: var(--text); }
+    .btn:hover { opacity: 0.9; }
+    .actions { display: flex; gap: 6px; }
+    .schedule { color: var(--muted); font-size: 0.82rem; margin-top: 8px; }
+    footer { text-align: center; color: var(--muted); font-size: 0.8rem; margin-top: 24px; }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <header>
+      <div>
+        <h1>Martin Luk Sanal Trade Paneli</h1>
+        <div class="sub">ABD Borsası ($1.000 Paper Trading) &bull; %100 Ücretsiz 7/24 GitHub Actions &amp; Eğitici PDF Raporları</div>
+      </div>
+      <div class="regime-pill">Rejim: BEKLEMEDE</div>
+    </header>
+
+    <div class="kpis">
+      <div class="kpi"><div class="label">Özsermaye</div><div class="value">$1000.00</div></div>
+      <div class="kpi"><div class="label">Toplam Getiri</div><div class="value neu">+0.00%</div></div>
+      <div class="kpi"><div class="label">Günlük K/Z</div><div class="value neu">$+0.00 (+0.00%)</div></div>
+      <div class="kpi"><div class="label">Kazanma Oranı</div><div class="value">%0.0</div></div>
+      <div class="kpi"><div class="label">Ort. R-Katı</div><div class="value neu">+0.00R</div></div>
+      <div class="kpi"><div class="label">Margin Oranı</div><div class="value">0.00x</div></div>
+    </div>
+
+    <div class="banner"><strong>Piyasa Durumu:</strong> İlk canlı tarama bekleniyor; piyasa verisi çekildiğinde güncellenecektir.</div>
+    <div class="coach"><strong>Son Günlük Koçluk Notu:</strong> Henüz günlük koçluk notu oluşturulmadı.</div>
+
+    <section>
+      <h2>PDF Raporları (Günlük &amp; Aylık)</h2>
+      <table>
+        <thead>
+          <tr><th>Dosya</th><th>Tür</th><th>Güncellenme (UTC)</th><th>Boyut</th><th>İşlem</th></tr>
+        </thead>
+        <tbody><tr><td colspan='5' class='empty'>Henüz oluşturulmuş canlı PDF raporu yok. İlk görev tamamlandığında burada görünecektir.</td></tr></tbody>
+      </table>
+      <div class="schedule">Otomatik takvim: Pzt–Cum her 15 dk piyasa taraması &bull; Gün sonu 9 EMA trailing stop &bull; Her gece TSİ 00:00 yeni grafikli Türkçe PDF raporu.</div>
+    </section>
+
+    <section>
+      <h2>Sermaye Eğrisi</h2>
+      <img class="chart-img" src="assets/equity_curve.png" alt="Sanal Portföy Sermaye Eğrisi" />
+    </section>
+
+    <section>
+      <h2>Açık Pozisyonlar (0)</h2>
+      <table>
+        <thead>
+          <tr><th>Hisse</th><th>Yön</th><th>Kurulum</th><th>Giriş</th><th>Güncel</th><th>Stop</th><th>Açık K/Z</th></tr>
+        </thead>
+        <tbody><tr><td colspan='7' class='empty'>Şu an açık pozisyon yok.</td></tr></tbody>
+      </table>
+    </section>
+
+    <section>
+      <h2>Son Kapanan İşlemler</h2>
+      <table>
+        <thead>
+          <tr><th>Hisse</th><th>Yön</th><th>Kurulum</th><th>Giriş &rarr; Çıkış</th><th>Sonuç</th><th>Çıkış Nedeni</th></tr>
+        </thead>
+        <tbody><tr><td colspan='6' class='empty'>Henüz kapanmış işlem yok.</td></tr></tbody>
+      </table>
+    </section>
+
+    <section>
+      <h2>Öne Çıkan İzleme Listesi (Leading / Parabolic / Lagging)</h2>
+      <table>
+        <thead>
+          <tr><th>Hisse</th><th>Tema</th><th>Kategori</th><th>Fiyat</th><th>ADR%</th><th>RS 60G</th><th>Hft 9 EMA</th></tr>
+        </thead>
+        <tbody><tr><td colspan='7' class='empty'>Henüz tarama verisi yok.</td></tr></tbody>
+      </table>
+    </section>
+
+    <footer>Sanal işlem laboratuvarıdır; gerçek yatırım tavsiyesi değildir. Son derleme: 2026-12-29 18:53:31 UTC</footer>
+  </div>
+</body>
+</html>

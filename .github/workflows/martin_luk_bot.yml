@@ -1,0 +1,106 @@
+name: Martin Luk 24-7 Paper Trader
+
+on:
+  workflow_dispatch:
+    inputs:
+      mode:
+        description: "Calistirilacak gorev modu"
+        required: true
+        default: "premarket_and_report"
+        type: choice
+        options:
+          - premarket_and_report
+          - premarket
+          - tick
+          - eod
+          - report
+          - monthly
+  schedule:
+    # Premarket (09:00 NY — EST/EDT kapsamak icin, auto-premarket filtreler)
+    - cron: "0 13 * * 1-5"
+    - cron: "0 14 * * 1-5"
+    # Gun ici 15 dk aralikli tarama (auto-tick exact 09:30-15:50 NY filtreler)
+    - cron: "*/15 13-20 * * 1-5"
+    # Gun sonu 9 EMA trailing stop (auto-eod exact 15:35-16:15 NY filtreler)
+    - cron: "50 19 * * 1-5"
+    - cron: "50 20 * * 1-5"
+    # Her gece TSI 00:00 (21:00 UTC) grafikli Turkce egitici PDF raporu
+    - cron: "0 21 * * *"
+
+permissions:
+  contents: write
+
+concurrency:
+  group: martin-luk-state
+  cancel-in-progress: false
+
+jobs:
+  run-bot:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    env:
+      STORAGE_BACKEND: local
+      LOCAL_DATA_DIR: ./data
+      INITIAL_CAPITAL: "1000.0"
+      BASE_RISK_PCT: "0.005"
+      CHOP_RISK_PCT: "0.0025"
+      MAX_MARGIN_MULT: "2.0"
+      NOTIFY_ON_TRADE: "false"
+      GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
+      GEMINI_MODEL: gemini-2.5-flash
+      MPLBACKEND: Agg
+
+    steps:
+      - name: Depoyu indir
+        uses: actions/checkout@v4
+
+      - name: Python 3.12 kur
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+          cache: "pip"
+
+      - name: Bagimliliklari yukle
+        run: pip install -r requirements.txt
+
+      - name: Martin Luk gorevini calistir
+        run: |
+          if [ "${{ github.event_name }}" = "workflow_dispatch" ]; then
+            CMD="${{ inputs.mode }}"
+          else
+            case "${{ github.event.schedule }}" in
+              "0 13 * * 1-5"|"0 14 * * 1-5")
+                CMD="auto-premarket"
+                ;;
+              "*/15 13-20 * * 1-5")
+                CMD="auto-tick"
+                ;;
+              "50 19 * * 1-5"|"50 20 * * 1-5")
+                CMD="auto-eod"
+                ;;
+              "0 21 * * *")
+                CMD="report"
+                ;;
+              *)
+                CMD="build-site"
+                ;;
+            esac
+          fi
+          echo ">>> Calistirilan komut: ${CMD}"
+          python -m src.cli "${CMD}"
+
+      - name: GitHub Pages statik panelini derle
+        run: python -m src.cli build-site
+
+      - name: Portfoy durumu ve PDF raporlarini kaydet
+        run: |
+          git config user.name "martin-luk-bot"
+          git config user.email "github-actions[bot]@users.noreply.github.com"
+          if [ -n "$(git status --porcelain data docs)" ]; then
+            git add data docs
+            git commit -m "chore(bot): guncel portfoy ve PDF raporu ($(date -u '+%Y-%m-%d %H:%M UTC'))"
+            git pull --rebase origin main || true
+            git push origin HEAD:main
+          else
+            echo "Degisiklik yok; commit atlandi."
+          fi
