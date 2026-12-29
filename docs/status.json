@@ -4,9 +4,15 @@
   "cumulative_return_pct": 0.0,
   "win_rate": 0.0,
   "avg_r": 0.0,
-  "regime": null,
+  "regime": "BULL_PULLBACK",
   "open_positions": 0,
   "closed_trades": 0,
-  "reports": [],
-  "built_at_utc": "2026-12-29 18:53:31"
+  "reports": [
+    {
+      "filename": "martin_luk_daily_2026-12-29.pdf",
+      "size_bytes": 76935,
+      "updated_at": "2026-12-29T18:56:56.832256+00:00"
+    }
+  ],
+  "built_at_utc": "2026-12-29 18:56:57"
 }
