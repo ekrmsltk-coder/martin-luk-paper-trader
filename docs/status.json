@@ -6,13 +6,13 @@
   "avg_r": 0.0,
   "regime": "CHOP",
   "open_positions": 1,
-  "closed_trades": 0,
+  "closed_trades": 1,
   "reports": [
     {
       "filename": "martin_luk_daily_2026-12-29.pdf",
       "size_bytes": 76935,
-      "updated_at": "2026-12-30T17:16:24.338456+00:00"
+      "updated_at": "2026-12-30T18:06:24.378686+00:00"
     }
   ],
-  "built_at_utc": "2026-12-30 17:16:57"
+  "built_at_utc": "2026-12-30 18:06:54"
 }
