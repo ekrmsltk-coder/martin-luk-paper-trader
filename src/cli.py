@@ -45,12 +45,17 @@ def main() -> None:
         res = engine.run_premarket_scan()
         build_static_site(settings, "./docs")
     elif cmd == "auto-premarket":
-        in_win, ts = _is_in_ny_window((8, 45), (9, 25))
+        in_win, ts = _is_in_ny_window((8, 40), (9, 40))
         if not in_win:
             res = {"status": "skipped", "reason": f"Premarket penceresi dışında ({ts})."}
         else:
-            res = engine.run_premarket_scan()
-        build_static_site(settings, "./docs")
+            ny_date = _now_ny().strftime("%Y-%m-%d")
+            state = engine.storage.load_state(settings.initial_capital)
+            if state.last_regime and state.last_regime.evaluated_at.startswith(ny_date):
+                res = {"status": "skipped", "reason": f"Bugünkü premarket taraması zaten yapıldı ({ny_date})."}
+            else:
+                res = engine.run_premarket_scan()
+                build_static_site(settings, "./docs")
     elif cmd == "tick":
         res = engine.run_intraday_tick()
         build_static_site(settings, "./docs")
@@ -60,27 +65,39 @@ def main() -> None:
             res = {"status": "skipped", "reason": f"ABD seans saatleri dışında ({ts})."}
         else:
             res = engine.run_intraday_tick()
-        build_static_site(settings, "./docs")
+            build_static_site(settings, "./docs")
     elif cmd == "eod":
         res = engine.run_eod_manage()
         build_static_site(settings, "./docs")
     elif cmd == "auto-eod":
-        in_win, ts = _is_in_ny_window((15, 35), (16, 15))
+        in_win, ts = _is_in_ny_window((15, 35), (16, 30))
         if not in_win:
             res = {"status": "skipped", "reason": f"EOD penceresi dışında ({ts})."}
         else:
             res = engine.run_eod_manage()
-        build_static_site(settings, "./docs")
+            build_static_site(settings, "./docs")
     elif cmd == "report":
         res = engine.run_midnight_report()
         build_static_site(settings, "./docs")
     elif cmd == "auto-report":
-        in_win, ts = _is_in_ny_window((16, 5), (16, 45))
+        in_win, ts = _is_in_ny_window((16, 5), (17, 55))
         if not in_win:
             res = {"status": "skipped", "reason": f"Kapanış sonrası rapor penceresi dışında ({ts})."}
         else:
-            res = engine.run_midnight_report()
-            build_static_site(settings, "./docs")
+            ny_date = _now_ny().strftime("%Y-%m-%d")
+            state = engine.storage.load_state(settings.initial_capital)
+            report_file = f"martin_luk_daily_{ny_date}.pdf"
+            already_generated = (
+                any(s.date_str == ny_date for s in state.daily_snapshots)
+                and engine.storage.read_report_bytes(report_file) is not None
+                and state.last_regime is not None
+                and state.last_updated >= f"{ny_date}T20:00:00"
+            )
+            if already_generated:
+                res = {"status": "skipped", "reason": f"{ny_date} kapanış PDF raporu zaten oluşturuldu ({report_file})."}
+            else:
+                res = engine.run_midnight_report(report_date=ny_date)
+                build_static_site(settings, "./docs")
     elif cmd == "monthly":
         res = engine.run_monthly_report()
         build_static_site(settings, "./docs")

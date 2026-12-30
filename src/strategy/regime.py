@@ -56,20 +56,20 @@ def evaluate_regime(
     probing_pnl = round(sum(t.realized_pnl for t in last_5), 2)
     probing_wins = sum(1 for t in last_5 if t.realized_pnl > 0)
 
-    # Rejim sınıflandırması
+    # Rejim sınıflandırması (dar genişlik ayrışmasında CHOP/BEAR koruması dahil)
     if qqq_above_9 and qqq_above_21 and qqq_above_50 and iwm_above_21 and pct_21 >= 55.0:
         regime = MarketRegime.BULL_THRUST
         summary_tr = (
             f"Güçlü Boğa İvmesi (BULL_THRUST): QQQ 9/21/50 EMA üzerinde, IWM 21 EMA üstünde, "
             f"evrenin %{pct_21}'i 21 EMA üstünde. Pullback long ve EP kurulumlarına tam destek."
         )
-    elif qqq_above_50 and (qqq_above_21 or pct_50 >= 50.0) and pct_21 >= 35.0:
+    elif qqq_above_50 and pct_50 >= 35.0 and (qqq_above_21 or pct_50 >= 50.0) and pct_21 >= 35.0:
         regime = MarketRegime.BULL_PULLBACK
         summary_tr = (
             f"Boğa İçi Geri Çekilme (BULL_PULLBACK): QQQ 50 EMA üstünde sağlıklı nefeslenme, "
             f"evrenin %{pct_50}'si 50 EMA üstünde. Sadece en güçlü liderlerde dar stoplu pullback long."
         )
-    elif (not qqq_above_50 and not qqq_above_21 and pct_50 < 40.0) or (pct_21 < 25.0 and not qqq_above_21):
+    elif (not qqq_above_50 and not qqq_above_21 and pct_50 < 40.0) or (pct_50 < 25.0 and not qqq_above_21):
         regime = MarketRegime.BEAR_DISTRIBUTION
         summary_tr = (
             f"Ayı / Dağıtım Rejimi (BEAR_DISTRIBUTION): QQQ 21 ve 50 EMA altında, evrenin sadece "
@@ -78,8 +78,9 @@ def evaluate_regime(
     else:
         regime = MarketRegime.CHOP
         summary_tr = (
-            f"Testere / Kararsız Piyasa (CHOP): Endeks ve genişlik çelişkili "
-            f"(21 EMA üstü %{pct_21}, 50 EMA üstü %{pct_50}). Risk %0,25'e düşürülüyor; seçici işlem."
+            f"Testere / Ayrışan Piyasa (CHOP): Endeks ve genişlik çelişkili "
+            f"(21 EMA üstü %{pct_21}, 50 EMA üstü %{pct_50}). Risk %0,25'e düşürülüyor; "
+            f"çift yönlü seçici mod (lider pullback long + kırılan lider short)."
         )
 
     return RegimeSnapshot(

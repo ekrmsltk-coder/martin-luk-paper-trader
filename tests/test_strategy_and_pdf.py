@@ -36,6 +36,7 @@ from src.pdf_report import generate_daily_pdf
 from src.site_builder import build_static_site
 from src.portfolio import PortfolioManager
 from src.storage import LocalStorageBackend
+from src.strategy.regime import evaluate_regime
 from src.strategy.risk import compute_equity_and_exposure, compute_trade_sizing
 from src.strategy.setups import scan_intraday_setups
 
@@ -369,14 +370,27 @@ def test_static_site_builder(tmp_path: Path) -> None:
 
 def test_ny_dst_post_close_window() -> None:
     # Salı 16:15 NY -> kabul edilmeli
-    ok, _ = _is_in_ny_window((16, 5), (16, 45), now_override=datetime(2026, 12, 29, 16, 15))
+    ok, _ = _is_in_ny_window((16, 5), (17, 55), now_override=datetime(2026, 12, 29, 16, 15))
     assert ok is True
+    # Salı 16:51 NY (GitHub Actions gecikmesi) -> kabul edilmeli
+    ok_delay, _ = _is_in_ny_window((16, 5), (17, 55), now_override=datetime(2026, 12, 29, 16, 51))
+    assert ok_delay is True
     # Salı 15:15 NY (diğer DST cron saati) -> atlanmalı
-    ok_early, _ = _is_in_ny_window((16, 5), (16, 45), now_override=datetime(2026, 12, 29, 15, 15))
+    ok_early, _ = _is_in_ny_window((16, 5), (17, 55), now_override=datetime(2026, 12, 29, 15, 15))
     assert ok_early is False
-    # Salı 17:15 NY (diğer DST cron saati) -> atlanmalı
-    ok_late, _ = _is_in_ny_window((16, 5), (16, 45), now_override=datetime(2026, 12, 29, 17, 15))
+    # Salı 18:10 NY -> pencere dışı, atlanmalı
+    ok_late, _ = _is_in_ny_window((16, 5), (17, 55), now_override=datetime(2026, 12, 29, 18, 10))
     assert ok_late is False
     # Cumartesi 16:15 NY -> hafta sonu, atlanmalı
-    ok_sat, _ = _is_in_ny_window((16, 5), (16, 45), now_override=datetime(2026, 12, 26, 16, 15))
+    ok_sat, _ = _is_in_ny_window((16, 5), (17, 55), now_override=datetime(2026, 12, 26, 16, 15))
     assert ok_sat is False
+
+
+def test_narrow_breadth_divergence_triggers_chop() -> None:
+    # QQQ ve IWM 50 EMA üstünde, ancak evrenin sadece %25'i (1/4) 50 EMA üstünde -> CHOP (çift yönlü mod)
+    bull = _make_daily([100.0 + i * 0.5 for i in range(60)])
+    bear = _make_daily([150.0 - i * 0.6 for i in range(60)])
+    universe = {"LEAD": bull, "LAG1": bear, "LAG2": bear, "LAG3": bear}
+    snap = evaluate_regime(bull, bull, universe, [])
+    assert snap.pct_above_ema50 < 35.0
+    assert snap.regime == MarketRegime.CHOP

@@ -65,6 +65,7 @@ jobs:
         run: pip install -r requirements.txt
 
       - name: Martin Luk gorevini calistir
+        id: run_bot
         run: |
           if [ "${{ github.event_name }}" = "workflow_dispatch" ]; then
             CMD="${{ inputs.mode }}"
@@ -88,12 +89,16 @@ jobs:
             esac
           fi
           echo ">>> Calistirilan komut: ${CMD}"
-          python -m src.cli "${CMD}"
+          python -m src.cli "${CMD}" | tee /tmp/bot_output.json
+          SKIPPED="$(python -c 'import json; d=json.load(open("/tmp/bot_output.json")); print("true" if d.get("status")=="skipped" else "false")' 2>/dev/null || echo "false")"
+          echo "skipped=${SKIPPED}" >> "$GITHUB_OUTPUT"
 
       - name: GitHub Pages statik panelini derle
+        if: steps.run_bot.outputs.skipped != 'true'
         run: python -m src.cli build-site
 
       - name: Portfoy durumu ve PDF raporlarini kaydet
+        if: steps.run_bot.outputs.skipped != 'true'
         run: |
           git config user.name "martin-luk-bot"
           git config user.email "github-actions[bot]@users.noreply.github.com"
