@@ -1,6 +1,6 @@
 {
   "initial_capital": 1000.0,
-  "cash": 2017.9283240700001,
+  "cash": 2017.8419240700002,
   "peak_equity": 1027.5761,
   "positions": [
     {
@@ -20,7 +20,7 @@
       "partial_realized_pnl": 1.3711,
       "risk_dollars": 2.6547,
       "entry_r_price_diff": 0.1699,
-      "last_price": 19.175,
+      "last_price": 19.24,
       "thesis_tr": "50 EMA altında kırılan hissede düşen EMA/AVWAP direncine zayıf tepki ve 5dk önceki dip kırılımı ile short. Stop %0.82.",
       "ai_entry_note_tr": "OKLO (BROKEN_LEADER_SHORT): 50 EMA altında kırılan hissede düşen EMA/AVWAP direncine zayıf tepki ve 5dk önceki dip kırılımı ile short. Stop %0.82. Dar stop (%0.82) sayesinde küçük riskle yüksek R-katı potansiyeli hedefleniyor.",
       "checklist": {
@@ -30,7 +30,7 @@
         "4_Gunluk_Yapi_EMA_AVWAP": true,
         "5_Gunici_Tetik_Dar_Stop": true
       },
-      "borrow_fees_paid": 0.0258
+      "borrow_fees_paid": 0.0514
     },
     {
       "id": "NBIS-0daa495b",
@@ -49,7 +49,7 @@
       "partial_realized_pnl": 0.0,
       "risk_dollars": 2.6176,
       "entry_r_price_diff": 1.2034,
-      "last_price": 86.38,
+      "last_price": 85.94,
       "thesis_tr": "50 EMA altında kırılan hissede düşen EMA/AVWAP direncine zayıf tepki ve 5dk önceki dip kırılımı ile short. Stop %1.34.",
       "ai_entry_note_tr": "NBIS (BROKEN_LEADER_SHORT): 50 EMA altında kırılan hissede düşen EMA/AVWAP direncine zayıf tepki ve 5dk önceki dip kırılımı ile short. Stop %1.34. Dar stop (%1.34) sayesinde küçük riskle yüksek R-katı potansiyeli hedefleniyor.",
       "checklist": {
@@ -59,7 +59,7 @@
         "4_Gunluk_Yapi_EMA_AVWAP": true,
         "5_Gunici_Tetik_Dar_Stop": true
       },
-      "borrow_fees_paid": 0.0
+      "borrow_fees_paid": 0.0187
     },
     {
       "id": "SNDK-cfdee591",
@@ -78,7 +78,7 @@
       "partial_realized_pnl": 0.0,
       "risk_dollars": 2.6402,
       "entry_r_price_diff": 0.9627,
-      "last_price": 84.13,
+      "last_price": 83.77,
       "thesis_tr": "50 EMA altında kırılan hissede düşen EMA/AVWAP direncine zayıf tepki ve 5dk önceki dip kırılımı ile short. Stop %1.07.",
       "ai_entry_note_tr": "SNDK (BROKEN_LEADER_SHORT): 50 EMA altında kırılan hissede düşen EMA/AVWAP direncine zayıf tepki ve 5dk önceki dip kırılımı ile short. Stop %1.07. Dar stop (%1.07) sayesinde küçük riskle yüksek R-katı potansiyeli hedefleniyor.",
       "checklist": {
@@ -88,7 +88,7 @@
         "4_Gunluk_Yapi_EMA_AVWAP": true,
         "5_Gunici_Tetik_Dar_Stop": true
       },
-      "borrow_fees_paid": 0.0
+      "borrow_fees_paid": 0.023
     },
     {
       "id": "CRDO-32ca591a",
@@ -107,7 +107,7 @@
       "partial_realized_pnl": 0.0,
       "risk_dollars": 2.6172,
       "entry_r_price_diff": 1.2034,
-      "last_price": 87.66,
+      "last_price": 87.68,
       "thesis_tr": "50 EMA altında kırılan hissede düşen EMA/AVWAP direncine zayıf tepki ve 5dk önceki dip kırılımı ile short. Stop %1.33.",
       "ai_entry_note_tr": "CRDO (BROKEN_LEADER_SHORT): 50 EMA altında kırılan hissede düşen EMA/AVWAP direncine zayıf tepki ve 5dk önceki dip kırılımı ile short. Stop %1.33. Dar stop (%1.33) sayesinde küçük riskle yüksek R-katı potansiyeli hedefleniyor.",
       "checklist": {
@@ -117,7 +117,7 @@
         "4_Gunluk_Yapi_EMA_AVWAP": true,
         "5_Gunici_Tetik_Dar_Stop": true
       },
-      "borrow_fees_paid": 0.0
+      "borrow_fees_paid": 0.0191
     },
     {
       "id": "ALAB-916ef89b",
@@ -940,14 +940,14 @@
   },
   "reentry_used_today": {},
   "reentry_date": "2026-12-31",
-  "last_updated": "2026-12-31T20:21:19.384843+00:00",
+  "last_updated": "2026-12-31T21:20:55.245546+00:00",
   "last_prices": {
-    "QQQ": 662.88,
-    "SPY": 723.31,
-    "IWM": 260.03,
+    "QQQ": 662.52,
+    "SPY": 723.38,
+    "IWM": 259.94,
     "NVDA": 136.67,
     "MU": 683.32,
-    "SNDK": 84.13,
+    "SNDK": 83.77,
     "AMD": 466.525,
     "AVGO": 393.69,
     "TSM": 341.38,
@@ -966,8 +966,8 @@
     "GLW": 104.44,
     "CLS": 224.65,
     "ALAB": 193.03,
-    "CRDO": 87.66,
-    "NBIS": 86.38,
+    "CRDO": 87.68,
+    "NBIS": 85.94,
     "PLTR": 212.92,
     "APP": 495.14,
     "NET": 410.715,
@@ -988,7 +988,7 @@
     "SOFI": 12.7,
     "AFRM": 66.08,
     "UPST": 17.06,
-    "OKLO": 19.175,
+    "OKLO": 19.24,
     "VST": 142.48,
     "CEG": 270.99,
     "GEV": 807.05,
