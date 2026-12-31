@@ -5,19 +5,19 @@
   "win_rate": 0.0,
   "avg_r": 0.0,
   "regime": "CHOP",
-  "open_positions": 1,
+  "open_positions": 5,
   "closed_trades": 1,
   "reports": [
     {
       "filename": "martin_luk_daily_2026-12-30.pdf",
       "size_bytes": 268131,
-      "updated_at": "2026-12-31T13:48:08.736955+00:00"
+      "updated_at": "2026-12-31T14:44:52.043594+00:00"
     },
     {
       "filename": "martin_luk_daily_2026-12-29.pdf",
       "size_bytes": 76935,
-      "updated_at": "2026-12-31T13:48:08.735955+00:00"
+      "updated_at": "2026-12-31T14:44:52.042925+00:00"
     }
   ],
-  "built_at_utc": "2026-12-31 13:48:39"
+  "built_at_utc": "2026-12-31 14:45:15"
 }
