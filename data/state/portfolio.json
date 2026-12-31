@@ -215,6 +215,23 @@
       "open_count": 1,
       "closed_today_count": 1,
       "notes_tr": "2026-12-30 kapanışında sanal portföyümüz $1006.66 seviyesinde (günlük +0.67%, toplam +0.67%). Piyasa rejimi CHOP olarak ölçüldü ve risk disiplini kaldıraç/margin oranını 0.26x düzeyinde tuttu. Yarın odaklanacağımız lider hisseler: NET. Parabolik takip listesi: yok. Unutma: Martin Luk'un %3.600'lük başarısı her işlemi bilmekten değil, zararları -1R civarında hızla kesip +10R/+20R kazananlara alan tanımaktan gelir."
+    },
+    {
+      "date_str": "2026-12-31",
+      "equity": 1013.25,
+      "cash": 2017.84,
+      "gross_exposure": 1004.6,
+      "margin_ratio": 0.99,
+      "daily_pnl": 6.59,
+      "daily_return_pct": 0.65,
+      "cumulative_return_pct": 1.32,
+      "regime": "CHOP",
+      "win_rate": 0.0,
+      "avg_r": 0.0,
+      "profit_factor": 0.0,
+      "open_count": 5,
+      "closed_today_count": 0,
+      "notes_tr": "2026-12-31 kapanışında sanal portföyümüz $1013.25 seviyesinde (günlük +0.65%, toplam +1.32%). Piyasa rejimi CHOP olarak ölçüldü ve risk disiplini kaldıraç/margin oranını 0.99x düzeyinde tuttu. Yarın odaklanacağımız lider hisseler: belirgin lider yok. Parabolik takip listesi: NET. Unutma: Martin Luk'un %3.600'lük başarısı her işlemi bilmekten değil, zararları -1R civarında hızla kesip +10R/+20R kazananlara alan tanımaktan gelir."
     }
   ],
   "watchlist": [
@@ -940,7 +957,7 @@
   },
   "reentry_used_today": {},
   "reentry_date": "2026-12-31",
-  "last_updated": "2026-12-31T21:20:55.245546+00:00",
+  "last_updated": "2026-12-31T21:48:08.813617+00:00",
   "last_prices": {
     "QQQ": 662.52,
     "SPY": 723.38,
