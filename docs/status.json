@@ -5,24 +5,24 @@
   "win_rate": 0.0,
   "avg_r": 0.0,
   "regime": "BEAR_DISTRIBUTION",
-  "open_positions": 5,
-  "closed_trades": 1,
+  "open_positions": 4,
+  "closed_trades": 2,
   "reports": [
     {
       "filename": "martin_luk_daily_2026-12-31.pdf",
       "size_bytes": 456791,
-      "updated_at": "2027-01-01T13:45:46.444082+00:00"
+      "updated_at": "2027-01-01T14:43:32.937795+00:00"
     },
     {
       "filename": "martin_luk_daily_2026-12-30.pdf",
       "size_bytes": 268131,
-      "updated_at": "2027-01-01T13:45:46.441469+00:00"
+      "updated_at": "2027-01-01T14:43:32.935795+00:00"
     },
     {
       "filename": "martin_luk_daily_2026-12-29.pdf",
       "size_bytes": 76935,
-      "updated_at": "2027-01-01T13:45:46.441048+00:00"
+      "updated_at": "2027-01-01T14:43:32.934795+00:00"
     }
   ],
-  "built_at_utc": "2027-01-01 13:46:15"
+  "built_at_utc": "2027-01-01 14:44:07"
 }
