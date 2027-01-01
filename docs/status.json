@@ -1,28 +1,33 @@
 {
-  "equity": 1013.25,
+  "equity": 1012.41,
   "initial_capital": 1000.0,
-  "cumulative_return_pct": 1.32,
+  "cumulative_return_pct": 1.24,
   "win_rate": 0.0,
-  "avg_r": 0.0,
+  "avg_r": -1.04,
   "regime": "BEAR_DISTRIBUTION",
   "open_positions": 4,
   "closed_trades": 2,
   "reports": [
     {
+      "filename": "martin_luk_daily_2027-01-01.pdf",
+      "size_bytes": 190482,
+      "updated_at": "2027-01-01T21:46:05.625378+00:00"
+    },
+    {
       "filename": "martin_luk_daily_2026-12-31.pdf",
       "size_bytes": 456791,
-      "updated_at": "2027-01-01T21:18:51.753793+00:00"
+      "updated_at": "2027-01-01T21:45:35.763978+00:00"
     },
     {
       "filename": "martin_luk_daily_2026-12-30.pdf",
       "size_bytes": 268131,
-      "updated_at": "2027-01-01T21:18:51.752246+00:00"
+      "updated_at": "2027-01-01T21:45:35.761979+00:00"
     },
     {
       "filename": "martin_luk_daily_2026-12-29.pdf",
       "size_bytes": 76935,
-      "updated_at": "2027-01-01T21:18:51.751867+00:00"
+      "updated_at": "2027-01-01T21:45:35.760978+00:00"
     }
   ],
-  "built_at_utc": "2027-01-01 21:19:21"
+  "built_at_utc": "2027-01-01 21:46:06"
 }
